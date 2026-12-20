@@ -1,0 +1,6 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>relay</title></head><body><pre id="s">relay</pre><script>
+(async()=>{const q=new URLSearchParams(location.search);const files=(q.get('f')||'').split(',').filter(Boolean);const s=document.getElementById('s');
+const target=window.opener||window.parent;const out=[];
+for(const p of files){const r=await fetch(p+'?t='+Date.now());const b=await r.arrayBuffer();out.push({name:p.split('/').pop(),type:r.headers.get('content-type')||'',buf:b});s.textContent+='\n'+p+' '+b.byteLength;}
+target.postMessage({relay:1,files:out},'*',out.map(o=>o.buf));s.textContent+='\nsent';})().catch(e=>{document.getElementById('s').textContent+='\nERR '+e});
+</script></body></html>
